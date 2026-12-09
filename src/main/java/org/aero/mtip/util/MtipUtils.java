@@ -438,7 +438,7 @@ public class MtipUtils {
       return SysmlConstants.PROXY_PORT;
     } else if (element instanceof Port) {
       return SysmlConstants.PORT;
-    } else if (MDCustomizationForSysML.isQuantityKind(element)) {
+    } else if (element instanceof InstanceSpecification && MDCustomizationForSysML.isQuantityKind(element)) {
       return SysmlConstants.QUANTITY_KIND;
     } else if (MDCustomizationForSysML.isReferenceProperty(element)) {
       return SysmlConstants.REFERENCE_PROPERTY;
@@ -480,7 +480,7 @@ public class MtipUtils {
       return SysmlConstants.TIME_OBSERVATION;
     } else if (element instanceof Trigger) {
       return SysmlConstants.TRIGGER;
-    } else if (MDCustomizationForSysML.isUnit(element)) {
+    } else if (element instanceof InstanceSpecification && MDCustomizationForSysML.isUnit(element)) {
       return SysmlConstants.UNIT;
     } else if (element instanceof UseCase) {
       return SysmlConstants.USE_CASE;
