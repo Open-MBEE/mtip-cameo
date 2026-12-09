@@ -18,6 +18,7 @@ import org.aero.mtip.metamodel.core.CommonElementsFactory;
 import org.aero.mtip.metamodel.core.CommonRelationship;
 import org.aero.mtip.metamodel.core.CommonRelationshipsFactory;
 import org.aero.mtip.profiles.MDCustomizationForSysML;
+import org.aero.mtip.metamodel.sysml.block.InstanceSpecification;
 import org.aero.mtip.profiles.MagicDraw;
 import org.aero.mtip.util.CameoUtils;
 import org.aero.mtip.util.Logger;
@@ -263,6 +264,16 @@ public class Exporter {
     CommonElement commonElement = cef.createElement(elementType, CameoUtils.getElementName(element), MtipUtils.getId(element));
 
     if (commonElement == null) {
+      return;
+    }
+
+    if (commonElement instanceof InstanceSpecification
+        && !(element instanceof com.nomagic.uml2.ext.magicdraw.classes.mdkernel.InstanceSpecification)) {
+      String id = MtipUtils.getId(element);
+      unsupportedElements.add(id);
+      String name = element instanceof NamedElement ? ((NamedElement) element).getQualifiedName() : element.getHumanName();
+      Logger.log(String.format("Skipping %s (id %s, class %s): HUDS writer %s requires a UML InstanceSpecification.",
+          name, id, element.getClass().getName(), commonElement.getClass().getSimpleName()));
       return;
     }
 

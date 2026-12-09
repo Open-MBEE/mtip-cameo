@@ -87,7 +87,7 @@ public class ActivityDiagram extends AbstractDiagram {
 	  }
 			
 	  if(element instanceof com.nomagic.uml2.ext.magicdraw.activities.mdintermediateactivities.ActivityPartition) {
-		shape = PresentationElementsManager.getInstance().createSwimlane(Collections.emptyList(), (List<? extends com.nomagic.uml2.ext.magicdraw.activities.mdintermediateactivities.ActivityPartition>) Arrays.asList(element), (DiagramPresentationElement)presentationDiagram);
+		shape = PresentationElementsManager.getInstance().createSwimlane(Collections.emptyList(), Arrays.asList((com.nomagic.uml2.ext.magicdraw.activities.mdintermediateactivities.ActivityPartition) element), (DiagramPresentationElement)presentationDiagram);
 		PresentationElementsManager.getInstance().reshapeShapeElement(shape, location);
 		return;
 	  }

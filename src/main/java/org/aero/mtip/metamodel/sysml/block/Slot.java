@@ -7,7 +7,6 @@
 package org.aero.mtip.metamodel.sysml.block;
 
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import org.aero.mtip.XML.XmlWriter;
@@ -58,7 +57,7 @@ public class Slot extends CommonElement {
 
           Element instanceValue = (Element) project.getElementByID(Importer.idConversion(value));
           ValueSpecification valueSpecification = ModelHelper.createValueSpecification(Project.getProject(propertySlot), type, "",
-              (Collection<? extends ValueSpecification>) Collections.emptySet());
+              Collections.<ValueSpecification>emptySet());
           ModelHelper.setValueSpecificationValue(valueSpecification, value);
           propertySlot.getValue().add(valueSpecification);
         }
@@ -71,7 +70,7 @@ public class Slot extends CommonElement {
         CameoUtils.logGui("Creating slot value for list of string values");
         for (String value : values) {
           ValueSpecification valueSpecification = ModelHelper.createValueSpecification(Project.getProject(propertySlot), type, "",
-              (Collection<? extends ValueSpecification>) Collections.emptySet());
+              Collections.<ValueSpecification>emptySet());
           ModelHelper.setValueSpecificationValue(valueSpecification, value);
           propertySlot.getValue().add(valueSpecification);
         }
@@ -82,7 +81,7 @@ public class Slot extends CommonElement {
         CameoUtils.logGui("Creating slot value for single value");
         propertySlot = ModelHelper.createSlot((InstanceSpecification) owner, property, false);
         ValueSpecification valueSpecification = ModelHelper.createValueSpecification(Project.getProject(propertySlot), type, "",
-            (Collection<? extends ValueSpecification>) Collections.emptySet());
+            Collections.<ValueSpecification>emptySet());
         if (valueSpecification != null) {
           propertySlot.getValue().add(valueSpecification);
           ModelHelper.setSlotValue(propertySlot, value);
